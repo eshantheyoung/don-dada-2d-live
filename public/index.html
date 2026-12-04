@@ -321,12 +321,12 @@ footer strong { color: var(--text); }
 .gallery { padding: 20px 0 75px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .shot {
-    position: relative; overflow: hidden; aspect-ratio: 16 / 10; padding: 0;
+    position: relative; overflow: hidden; aspect-ratio: 16 / 9; padding: 0;
     border: 1px solid var(--border); border-radius: 14px;
     background: #000; cursor: zoom-in;
     transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s; }
 .shot.portrait img { object-fit: contain; }
 .shot::after {
     content: "\2922"; position: absolute; right: 10px; bottom: 10px;
@@ -627,12 +627,12 @@ footer strong { color: var(--text); }
 <footer>
     <div class="footer-logo"><img src="index.icon.png" alt="Don Dada icon"></div>
     <div class="footer-title">DON <span>DADA</span> 2D</div>
-    <div>Developed by <strong>Salim Eshan Isabirye</strong></div>
+    <div>Dev by <strong>Salim Eshan Isabirye</strong></div>
     <div class="footer-links">
         <a href="https://papitosoftwares.itch.io/don-dada-2d" target="_blank" rel="noopener noreferrer">itch.io</a>
         <a href="https://github.com/eshantheyoung/don-dada-2d-live" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
-    <div>&copy; 2026. All rights reserved.</div>
+    <div>&copy; 2026 <strong>Papito Softwares</strong>. All rights reserved.</div>
 </footer>
 
 <!-- LIGHTBOX -->
@@ -1069,8 +1069,12 @@ const SCREENSHOTS = [
     "Screenshot (75).png",
     "Screenshot (77).png",
     "Screenshot (79).png",
-    "Screenshot (84).png"
-    // PHONE SCREENSHOT: add its file name here, e.g. , "phone1.png"
+    "Screenshot (84).png",
+    "mobile1.jpeg",
+    "mobile2.jpeg",
+    "mobile3.jpeg",
+    "mobile4.jpeg"
+    // To add more: upload the file next to index.html and add its name here
 ];
 
 const galleryGrid = document.getElementById("galleryGrid");
