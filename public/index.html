@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,10 +8,7 @@
 
     <title>Don Dada 2D</title>
 
-    <meta
-        name="description"
-        content="Download Don Dada 2D for Windows and Android. Beat 'em up and compete on the global leaderboard."
-    >
+    <meta name="description" content="Download Don Dada 2D for Windows and Android. Play the browser version on itch.io. Beat 'em up and compete on the global leaderboard.">
 
     <style>
         :root {
@@ -39,7 +36,7 @@
             background:
                 radial-gradient(
                     circle at 50% 0%,
-                    rgba(38, 91, 180, 0.22),
+                    rgba(38,91,180,0.22),
                     transparent 45%
                 ),
                 var(--background);
@@ -84,11 +81,6 @@
 
         .logo span {
             color: var(--blue-light);
-        }
-
-        .nav-label {
-            color: var(--muted);
-            font-size: 13px;
         }
 
         /* HERO */
@@ -165,7 +157,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
-            max-width: 800px;
+            max-width: 850px;
             margin: auto;
         }
 
@@ -225,6 +217,46 @@
             background: #246bdc;
         }
 
+        .file-size {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* WEB VERSION */
+
+        .web-card {
+            grid-column: 1 / -1;
+            border-color: rgba(66,211,146,0.35);
+            background: linear-gradient(
+                145deg,
+                rgba(25,75,65,0.35),
+                var(--surface)
+            );
+        }
+
+        .web-card:hover {
+            border-color: var(--green);
+        }
+
+        .web-card .platform {
+            color: var(--green);
+        }
+
+        .web-card .download-button {
+            background: var(--green);
+            color: #07140f;
+        }
+
+        .web-card .download-button:hover {
+            background: #30b87d;
+        }
+
+        .web-card p {
+            min-height: auto;
+        }
+
         /* LEADERBOARD */
 
         .leaderboard-section {
@@ -272,6 +304,11 @@
 
         .refresh-button:hover {
             border-color: var(--blue);
+        }
+
+        .refresh-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .tabs {
@@ -405,6 +442,10 @@
                 grid-template-columns: 1fr;
             }
 
+            .web-card {
+                grid-column: auto;
+            }
+
             .download-card p {
                 min-height: auto;
             }
@@ -438,7 +479,9 @@
 
     <header>
         <div class="container nav">
-            <a href="#" class="logo">DON <span>DADA</span> 2D</a>
+            <a href="#" class="logo">
+                DON <span>DADA</span> 2D
+            </a>
         </div>
     </header>
 
@@ -450,7 +493,10 @@
 
             <div class="eyebrow">IT'S CHAII!!!</div>
 
-            <h1>LET'S<br><span>FIGHT</span></h1>
+            <h1>
+                LET'S<br>
+                <span>FIGHT</span>
+            </h1>
 
             <p class="hero-description">
                 I lowkey don't wanna say too much, just scroll down!
@@ -462,82 +508,123 @@
 
         </section>
 
-<!-- DOWNLOADS -->
+        <!-- DOWNLOADS -->
 
-<section class="downloads container">
+        <section class="downloads container">
 
-    <div class="section-heading">
-        <h2>You Want The Game?</h2>
-        <p>Choose your platform and start playing. (Windows or Android)</p>
-    </div>
+            <div class="section-heading">
+                <h2>You Want The Game?</h2>
+                <p>
+                    Choose your platform and start playing.
+                    Windows, Android or Web.
+                </p>
+            </div>
 
-    <div class="download-grid">
+            <div class="download-grid">
 
-        <div class="download-card">
+                <!-- WINDOWS -->
 
-            <div class="platform">Desktop</div>
+                <div class="download-card">
 
-            <h3>Windows</h3>
+                    <div class="platform">Desktop</div>
 
-            <p>
-                Download and Play Don Dada 2D for your Windows PC (Click & Play).
-            </p>
+                    <h3>Windows</h3>
 
-            <a
-                class="download-button"
-                href="https://github.com/eshantheyoung/don-dada-2d-live/releases/download/Don-Dada_2D_Windows/Don.Dada.2D.exe"
-                rel="noopener noreferrer"
-            >
-                DOWNLOAD FOR WINDOWS
-            </a>
+                    <p>
+                        Download and play Don Dada 2D
+                        on your Windows PC. Click and play!
+                    </p>
 
-        </div>
+                    <a
+                        class="download-button"
+                        href="https://github.com/eshantheyoung/don-dada-2d-live/releases/download/Don-Dada_2D_Windows/Don.Dada.2D.exe"
+                        rel="noopener noreferrer"
+                    >
+                        DOWNLOAD FOR WINDOWS
+                    </a>
 
-        <div class="download-card">
+                    <div class="file-size" id="windowsSize">
+                        Checking file size...
+                    </div>
 
-            <div class="platform">Mobile</div>
+                </div>
 
-            <h3>Android</h3>
+                <!-- ANDROID -->
 
-            <p>
-                Download and install the Don Dada 2D APK file
-                on your Android device.
-            </p>
+                <div class="download-card">
 
-            <a
-                class="download-button"
-                href="https://github.com/eshantheyoung/don-dada-2d-live/releases/download/Don-Dada_2D_Android/Don.Dada.2D.apk"
-                rel="noopener noreferrer"
-            >
-                DOWNLOAD FOR ANDROID
-            </a>
+                    <div class="platform">Mobile</div>
 
-        </div>
+                    <h3>Android</h3>
 
-        <div class="download-card">
-            <div class="platform">Web version (Testing)</div>
+                    <p>
+                        Download and install the Don Dada 2D
+                        APK file on your Android device.
+                    </p>
 
-            <h4>Web</h4>
+                    <a
+                        class="download-button"
+                        href="https://github.com/eshantheyoung/don-dada-2d-live/releases/download/Don-Dada_2D_Android/Don.Dada.2D.apk"
+                        rel="noopener noreferrer"
+                    >
+                        DOWNLOAD FOR ANDROID
+                    </a>
 
-            <p>Play a demo of the web version on your device (Online access temporarily disabled)</p>
+                    <div class="file-size" id="androidSize">
+                        Checking file size...
+                    </div>
 
-            <a
-                class="download-button"
-                href="https://papitosoftwares.itch.io/don-dada-2d"
-                >Play</a>
-    </div>
+                </div>
 
-</section>
+                <!-- WEB VERSION -->
+
+                <div class="download-card web-card">
+
+                    <div class="platform">
+                        Browser Gaming · itch.io
+                    </div>
+
+                    <h3>Web Version</h3>
+
+                    <p>
+                        Don't want to install anything?
+                        Play Don Dada 2D directly through
+                        your browser using itch.io.
+                        Available on supported desktop and mobile browsers.
+                    </p>
+
+                    <a
+                        class="download-button"
+                        href="https://papitosoftwares.itch.io/don-dada-2d"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        PLAY ON ITCH.IO
+                    </a>
+
+                    <div class="file-size">
+                        No installation required
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
         <!-- LEADERBOARD -->
 
         <section class="leaderboard-section container">
 
             <div class="section-heading">
+
                 <h2>Global Leaderboard</h2>
+
                 <p>
                     The best players. The highest scores.
                     The longest survival records.
                 </p>
+
             </div>
 
             <div class="leaderboard">
@@ -619,14 +706,106 @@
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
+
         <div class="container">
-            <br>Don Dada 2D<br>Developed by<br><strong>Salim Eshan Isabirye</strong><br>
+
+            Don Dada 2D<br>
+            Developed by<br>
+
+            <strong>Salim Eshan Isabirye</strong><br>
+
             &copy; 2026. All rights reserved.
+
         </div>
+
     </footer>
 
     <script>
+
+        // ==========================================
+        // DOWNLOAD FILE SIZE CONFIGURATION
+        // ==========================================
+
+        const GITHUB_API =
+            "https://api.github.com/repos/eshantheyoung/don-dada-2d-live/releases/tags/";
+
+        async function getReleaseFileSize(tag, fileName, elementId) {
+
+            const element = document.getElementById(elementId);
+
+            try {
+
+                const response = await fetch(
+                    GITHUB_API + encodeURIComponent(tag)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Release unavailable");
+                }
+
+                const release = await response.json();
+
+                const asset = release.assets.find(
+                    file => file.name === fileName
+                );
+
+                if (!asset) {
+                    throw new Error("File not found in release");
+                }
+
+                const size = asset.size;
+
+                let formattedSize;
+
+                if (size >= 1024 * 1024 * 1024) {
+
+                    formattedSize =
+                        (size / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+
+                } else {
+
+                    formattedSize =
+                        (size / (1024 * 1024)).toFixed(2) + " MB";
+
+                }
+
+                element.textContent =
+                    "File size: " + formattedSize;
+
+            } catch (error) {
+
+                console.error(
+                    "File size lookup failed:",
+                    error
+                );
+
+                element.textContent =
+                    "File size unavailable";
+
+            }
+
+        }
+
+        // WINDOWS FILE SIZE
+
+        getReleaseFileSize(
+            "Don-Dada_2D_Windows",
+            "Don.Dada.2D.exe",
+            "windowsSize"
+        );
+
+        // ANDROID FILE SIZE
+
+        getReleaseFileSize(
+            "Don-Dada_2D_Android",
+            "Don.Dada.2D.apk",
+            "androidSize"
+        );
+
+
         // ==========================================
         // FIRESTORE LEADERBOARD CONFIGURATION
         // ==========================================
@@ -664,14 +843,17 @@
         // ==========================================
 
         function getString(fields, name) {
+
             const field = fields?.[name];
 
             if (!field) return "";
 
             return field.stringValue ?? "";
+
         }
 
         function getNumber(fields, name) {
+
             const field = fields?.[name];
 
             if (!field) return 0;
@@ -685,6 +867,7 @@
             }
 
             return 0;
+
         }
 
 
@@ -693,6 +876,7 @@
         // ==========================================
 
         function formatTime(totalSeconds) {
+
             const seconds = Math.max(
                 0,
                 Math.floor(totalSeconds)
@@ -713,6 +897,7 @@
             ]
                 .map(value => String(value).padStart(2, "0"))
                 .join(":");
+
         }
 
 
@@ -744,6 +929,7 @@
                 `;
 
             }
+
         }
 
 
@@ -762,6 +948,7 @@
             }
 
             return cell;
+
         }
 
 
@@ -778,12 +965,16 @@
                 );
 
                 cell.className = "empty-state";
-                cell.colSpan = currentBoard === "score" ? 3 : 4;
+
+                cell.colSpan =
+                    currentBoard === "score" ? 3 : 4;
 
                 row.appendChild(cell);
+
                 bodyElement.appendChild(row);
 
                 return;
+
             }
 
             entries.forEach((entry, index) => {
@@ -803,7 +994,10 @@
                 );
 
                 row.appendChild(
-                    createCell(entry.gamerId || "Unknown", "gamer-id")
+                    createCell(
+                        entry.gamerId || "Unknown",
+                        "gamer-id"
+                    )
                 );
 
                 if (currentBoard === "score") {
@@ -996,9 +1190,12 @@
                 );
 
                 cell.className = "empty-state";
-                cell.colSpan = currentBoard === "score" ? 3 : 4;
+
+                cell.colSpan =
+                    currentBoard === "score" ? 3 : 4;
 
                 row.appendChild(cell);
+
                 bodyElement.appendChild(row);
 
                 statusElement.textContent =
@@ -1045,9 +1242,11 @@
             const cell = createCell("Loading records...");
 
             cell.className = "empty-state";
+
             cell.colSpan = board === "score" ? 3 : 4;
 
             row.appendChild(cell);
+
             bodyElement.appendChild(row);
 
             loadLeaderboard();
@@ -1092,3 +1291,4 @@
 
 </body>
 </html>
+```
