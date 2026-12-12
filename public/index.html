@@ -593,12 +593,13 @@ button, .btn, .download-button, .tab, .tabbar a { touch-action: manipulation; -w
     }
     .tabbar a {
         position: relative;
-        display: flex; flex-direction: column; align-items: center; gap: 2px;
-        padding: 8px 4px; border-radius: 10px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        min-height: 54px; padding: 6px 4px; border-radius: 10px;
         color: var(--muted); font-size: 12px; font-weight: bold;
         transition: color 0.2s, background 0.2s;
     }
-    .tabbar .ti { font-size: 20px; line-height: 1.1; }
+    .tabbar .ti { display: none; font-size: 20px; line-height: 1.1; }
+    .tabbar a.active .ti { display: block; animation: tabPop 0.25s ease-out; }
     .tabbar a.active { color: var(--accent); background: var(--accent-soft); }
     .tabbar a.active::before {
         content: ""; position: absolute; top: -7px; left: 30%; right: 30%;
@@ -649,6 +650,7 @@ button, .btn, .download-button, .tab, .tabbar a { touch-action: manipulation; -w
     td { font-size: 14px; }
 }
 
+@keyframes tabPop { from { transform: scale(0.5); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
 </style>
 </head>
@@ -899,7 +901,7 @@ button, .btn, .download-button, .tab, .tabbar a { touch-action: manipulation; -w
 <nav class="tabbar" aria-label="Quick navigation">
     <a href="#top"><span class="ti">🏠</span><span>Home</span></a>
     <a href="#downloads"><span class="ti">⬇️</span><span>Download</span></a>
-    <a href="#gallery"><span class="ti">🖼️</span><span>Screens</span></a>
+    <a href="#gallery"><span class="ti">🖼️</span><span>Shots</span></a>
     <a href="#leaderboard"><span class="ti">🏆</span><span>Ranks</span></a>
 </nav>
 
@@ -911,7 +913,7 @@ button, .btn, .download-button, .tab, .tabbar a { touch-action: manipulation; -w
     <div class="modal-box">
         <button class="modal-close" id="hubClose" type="button" aria-label="Close">✕</button>
         <img class="hub-logo" src="Papito%20Hub%20BW.jpeg" alt="Papito Hub logo">
-        <h3 id="hubTitle">Get Don Dada 2D on Android</h3>
+        <h3 id="hubTitle">Get Papito Hub on Android</h3>
         <p>Don Dada is downloadable through <strong>Papito Hub</strong>. Download Papito Hub with one of the links below, install it, then get the game from inside the app.</p>
 
         <div class="hub-shots">
@@ -922,7 +924,7 @@ button, .btn, .download-button, .tab, .tabbar a { touch-action: manipulation; -w
                    href="https://drive.google.com/file/d/1rS34AlILFfwwBSvXhMkxrSL9nmvwlmQK/view?usp=drive_link"
                    target="_blank" rel="noopener noreferrer">
                     <img class="btn-icon" src="Papito%20Hub%20BW.jpeg" alt="">
-                    <span>GOOGLE DRIVE</span>
+                    <span>DRIVE</span>
                 </a>
             </div>
 
