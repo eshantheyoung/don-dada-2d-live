@@ -466,11 +466,10 @@ footer strong { color: var(--text); }
     margin-bottom: 12px; background: var(--hub-blue); color: #05090d;
 }
 .modal-box .download-button:hover { background: var(--hub-blue-light); box-shadow: 0 6px 22px rgba(104,180,236,0.4); }
-.hub-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.hub-shots { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; margin-bottom: 20px; }
 .hub-shots img {
-    display: block; width: 100%; height: 260px; object-fit: contain;
+    display: block; width: 100%; height: auto;
     border: 1px solid rgba(104,180,236,0.35); border-radius: 12px;
-    background: #05090d;
 }
 .btn-icon { width: 26px; height: 26px; flex-shrink: 0; border-radius: 6px; object-fit: cover; }
 .modal-box .modal-note { margin: 8px 0 0; font-size: 13px; text-align: center; }
