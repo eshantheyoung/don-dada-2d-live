@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
 <title>Don Dada 2D</title>
 <meta name="description" content="Download Don Dada 2D for Windows and Android. Play the browser version on itch.io. Beat 'em up and compete on the global leaderboard.">
@@ -559,12 +559,97 @@ footer strong { color: var(--text); }
     .tab { flex: 1; padding: 11px 7px; font-size: 13px; }
     th, td { padding: 13px 14px; }
 }
-@media (max-width: 520px) {
-    /* Keep the menu visible on phones: hide the logo text, keep the icon */
-    .logo-text { display: none; }
-    .nav { justify-content: space-between; }
-    .nav-links { gap: 0; }
+/* Phone tab bar (hidden on larger screens) */
+.tabbar { display: none; }
+.swipe-hint { display: none; }
+
+/* Touch screens: no sticky hover effects, real press feedback */
+@media (hover: none) {
+    .download-card:hover, .feature:hover, .shot:hover, .btn:hover { transform: none; }
+    .shot:hover img { transform: none; }
+    .btn:active, .download-button:active, .tab:active, .refresh-button:active { transform: scale(0.97); }
+    .shot:active { transform: scale(0.98); }
 }
+button, .btn, .download-button, .tab, .tabbar a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(104,180,236,0.2); }
+
+@media (max-width: 650px) {
+
+    body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+
+    /* Header: logo + Play now. Section links move to the tab bar. */
+    header { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+    .nav-links { display: none; }
+    .nav-cta { display: block; padding: 10px 18px; }
+    .logo-text { display: block; }
+
+    /* Bottom tab bar */
+    .tabbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--border);
+        background: rgba(10,10,10,0.94);
+        -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    }
+    .tabbar a {
+        position: relative;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+        padding: 8px 4px; border-radius: 10px;
+        color: var(--muted); font-size: 12px; font-weight: bold;
+        transition: color 0.2s, background 0.2s;
+    }
+    .tabbar .ti { font-size: 20px; line-height: 1.1; }
+    .tabbar a.active { color: var(--accent); background: var(--accent-soft); }
+    .tabbar a.active::before {
+        content: ""; position: absolute; top: -7px; left: 30%; right: 30%;
+        height: 3px; border-radius: 3px; background: var(--accent);
+    }
+
+    .to-top { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); right: 14px; }
+
+    /* Bigger tap targets */
+    .download-button { padding: 17px 18px; }
+    .refresh-button { padding: 12px 16px; }
+    .tab { padding: 13px 7px; }
+    .help summary { padding: 8px 0; }
+
+    /* Gallery becomes a swipe carousel */
+    .swipe-hint { display: inline; }
+    .gallery-grid {
+        display: flex; gap: 12px; overflow-x: auto;
+        margin: 0 -4vw; padding: 4px 4vw 14px;
+        scroll-snap-type: x mandatory; scroll-padding: 0 4vw;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        align-items: center;
+    }
+    .gallery-grid::-webkit-scrollbar { display: none; }
+    .shot { flex: 0 0 84%; scroll-snap-align: center; }
+    .shot.portrait { flex: 0 0 46%; aspect-ratio: 9 / 16; }
+    .shot::after { opacity: 0.9; }
+
+    /* Papito Hub popup becomes a bottom sheet */
+    .modal { align-items: flex-end; padding: 0; }
+    .modal-box {
+        width: 100%; max-height: 92vh;
+        padding: 34px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+        border-radius: 24px 24px 0 0; border-bottom: 0;
+        animation: sheetUp 0.3s ease-out;
+    }
+    .modal-box::before {
+        content: ""; position: absolute; top: 10px; left: 50%;
+        width: 44px; height: 4px; margin-left: -22px; border-radius: 4px;
+        background: rgba(255,255,255,0.25);
+    }
+    .hub-logo { width: 80px; height: 80px; margin-bottom: 14px; }
+    .modal-close { top: 18px; }
+
+    /* Leaderboard fits better */
+    .leaderboard-header { padding: 18px; }
+    .leaderboard-status { padding: 10px 18px; }
+    td { font-size: 14px; }
+}
+
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
 </style>
 </head>
 
@@ -659,9 +744,9 @@ footer strong { color: var(--text); }
                 <div class="file-size" id="windowsSize">Checking file size...</div>
 
                 <details class="help">
-                    <summary>How to get Don Dada 2D on Windows</summary>
+                    <summary>How to install</summary>
                     <ol>
-                        <li>Download the file through this link.</li>
+                        <li>Download the file.</li>
                         <li>Double-click Don.Dada.2D.exe to start the game.</li>
                         <li>If Windows shows a blue "protected your PC" screen, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
                     </ol>
@@ -680,7 +765,7 @@ footer strong { color: var(--text); }
                 <div class="file-size">Available On Papito Hub</div>
 
                 <details class="help">
-                    <summary>How to install Don Dada 2D on Android</summary>
+                    <summary>How to install</summary>
                     <ol>
                         <li>Tap the button and download Papito Hub.</li>
                         <li>Open the downloaded APK file.</li>
@@ -715,7 +800,7 @@ footer strong { color: var(--text); }
 
         <div class="section-heading reveal">
             <h2>See It In Action</h2>
-            <p>Tap a screenshot to view it full size.</p>
+            <p>Tap a screenshot to view it full size.<span class="swipe-hint"> Swipe to see more.</span></p>
         </div>
 
         <div class="gallery-grid reveal" id="galleryGrid"></div>
@@ -810,6 +895,14 @@ footer strong { color: var(--text); }
     <div>&copy; 2026 <strong>Papito Softwares</strong>. All rights reserved.</div>
 </footer>
 
+<!-- PHONE TAB BAR -->
+<nav class="tabbar" aria-label="Quick navigation">
+    <a href="#top"><span class="ti">🏠</span><span>Home</span></a>
+    <a href="#downloads"><span class="ti">⬇️</span><span>Download</span></a>
+    <a href="#gallery"><span class="ti">🖼️</span><span>Screens</span></a>
+    <a href="#leaderboard"><span class="ti">🏆</span><span>Ranks</span></a>
+</nav>
+
 <!-- BACK TO TOP -->
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 
@@ -818,7 +911,7 @@ footer strong { color: var(--text); }
     <div class="modal-box">
         <button class="modal-close" id="hubClose" type="button" aria-label="Close">✕</button>
         <img class="hub-logo" src="Papito%20Hub%20BW.jpeg" alt="Papito Hub logo">
-        <h3 id="hubTitle">Get Papito Hub on Android</h3>
+        <h3 id="hubTitle">Get Don Dada 2D on Android</h3>
         <p>Don Dada is downloadable through <strong>Papito Hub</strong>. Download Papito Hub with one of the links below, install it, then get the game from inside the app.</p>
 
         <div class="hub-shots">
@@ -829,7 +922,7 @@ footer strong { color: var(--text); }
                    href="https://drive.google.com/file/d/1rS34AlILFfwwBSvXhMkxrSL9nmvwlmQK/view?usp=drive_link"
                    target="_blank" rel="noopener noreferrer">
                     <img class="btn-icon" src="Papito%20Hub%20BW.jpeg" alt="">
-                    <span>DRIVE</span>
+                    <span>GOOGLE DRIVE</span>
                 </a>
             </div>
 
@@ -886,7 +979,7 @@ if ("IntersectionObserver" in window) {
 // NAVIGATION: ACTIVE LINK + BACK TO TOP
 // ==========================================
 
-const navLinks = document.querySelectorAll(".nav-links a");
+const navLinks = document.querySelectorAll(".nav-links a, .tabbar a");
 const toTopButton = document.getElementById("toTop");
 
 if ("IntersectionObserver" in window) {
@@ -900,7 +993,7 @@ if ("IntersectionObserver" in window) {
         });
     }, { rootMargin: "-40% 0px -55% 0px" });
 
-    ["downloads", "gallery", "leaderboard"].forEach(id => {
+    ["top", "downloads", "gallery", "leaderboard"].forEach(id => {
         const section = document.getElementById(id);
         if (section) sectionObserver.observe(section);
     });
@@ -910,11 +1003,6 @@ if ("IntersectionObserver" in window) {
 window.addEventListener("scroll", () => {
 
     toTopButton.classList.toggle("show", window.scrollY > 700);
-
-    // Clear the active link when back at the very top
-    if (window.scrollY < 200) {
-        navLinks.forEach(link => link.classList.remove("active"));
-    }
 
 }, { passive: true });
 
