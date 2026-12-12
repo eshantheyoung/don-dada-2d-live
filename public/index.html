@@ -435,6 +435,38 @@ footer strong { color: var(--text); }
 .feature h3 { margin-bottom: 8px; font-size: 19px; }
 .feature p { color: var(--muted); font-size: 15px; }
 
+/* PAPITO HUB MODAL */
+.download-button { cursor: pointer; font-family: inherit; }
+.modal {
+    position: fixed; inset: 0; z-index: 110;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(0,0,0,0.85);
+}
+.modal.open { display: flex; }
+.modal-box {
+    position: relative; width: min(460px, 100%); max-height: 92vh; overflow-y: auto;
+    padding: 32px 28px 26px;
+    border: 1px solid rgba(255,200,87,0.4); border-radius: 18px;
+    background: linear-gradient(145deg, var(--surface-light), var(--surface));
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+}
+.modal-box h3 { margin-bottom: 10px; font-size: 22px; }
+.modal-box p { margin-bottom: 20px; color: var(--muted); font-size: 15px; }
+.modal-box strong { color: var(--text); }
+.modal-box .download-button { margin-bottom: 12px; background: var(--accent); }
+.modal-box .download-button:hover { background: #ffd98a; box-shadow: 0 6px 22px rgba(255,200,87,0.35); }
+.modal-box .download-button.alt { background: var(--blue); }
+.modal-box .download-button.alt:hover { background: #ffffff; box-shadow: 0 6px 22px rgba(255,255,255,0.2); }
+.modal-box .modal-note { margin: 8px 0 0; font-size: 13px; text-align: center; }
+.modal-close {
+    position: absolute; top: 14px; right: 14px;
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border: 1px solid var(--border); border-radius: 50%;
+    background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; cursor: pointer;
+    transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.22); }
+
 /* BACK TO TOP */
 .to-top {
     position: fixed; right: 18px; bottom: 18px; z-index: 40;
@@ -608,18 +640,17 @@ footer strong { color: var(--text); }
                 <div class="platform">Mobile</div>
                 <h3>Android</h3>
                 <p>Download and install the Don Dada 2D APK file on your Android device.</p>
-                <a class="download-button"
-                   href="https://drive.google.com/file/d/1SR45sqfbYYgIY655GAy3b65M6mHngE7P/view?usp=sharing"
-                   rel="noopener noreferrer">DOWNLOAD FOR ANDROID</a>
-                <div class="file-size" id="androidSize">Checking file size...</div>
+                <button class="download-button" id="androidOpen" type="button"
+                        aria-haspopup="dialog">DOWNLOAD FOR ANDROID</button>
+                <div class="file-size">Available through Papito Hub</div>
 
                 <details class="help">
                     <summary>How to install</summary>
                     <ol>
-                        <li>Tap the button, then tap <strong>Download</strong> on the Google Drive page.</li>
+                        <li>Tap the button and download Papito Hub.</li>
                         <li>Open the downloaded APK file.</li>
                         <li>If asked, allow installs from this source (your browser or Files app).</li>
-                        <li>Tap <strong>Install</strong>, then open the game.</li>
+                        <li>Tap <strong>Install</strong>, open Papito Hub, then get Don Dada 2D from there.</li>
                     </ol>
                 </details>
             </div>
@@ -740,14 +771,32 @@ footer strong { color: var(--text); }
     <div class="footer-links">
         <a href="#downloads">Download</a>
         <a href="#leaderboard">Leaderboard</a>
-        <a href="https://papitosoftwares.itch.io/don-dada-2d" target="_blank" rel="noopener noreferrer">itch.io</a>
-        <a href="https://github.com/eshantheyoung/don-dada-2d-live" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div>&copy; 2026 <strong>Papito Softwares</strong>. All rights reserved.</div>
 </footer>
 
 <!-- BACK TO TOP -->
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<!-- PAPITO HUB MODAL -->
+<div class="modal" id="hubModal" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
+    <div class="modal-box">
+        <button class="modal-close" id="hubClose" type="button" aria-label="Close">✕</button>
+        <div class="card-icon">📱</div>
+        <h3 id="hubTitle">Get Don Dada 2D on Android</h3>
+        <p>Don Dada is downloadable through <strong>Papito Hub</strong>. Download Papito Hub with one of the links below, install it, then get the game from inside the app.</p>
+
+        <a class="download-button"
+           href="https://drive.google.com/file/d/1rS34AlILFfwwBSvXhMkxrSL9nmvwlmQK/view?usp=drive_link"
+           target="_blank" rel="noopener noreferrer">DOWNLOAD PAPITO HUB · GOOGLE DRIVE</a>
+
+        <a class="download-button alt"
+           href="https://github.com/eshantheyoung/papito-hub-downloadable-links/releases/download/Papito-Hub-apk/Papito.Hub.apk"
+           rel="noopener noreferrer">DOWNLOAD PAPITO HUB · GITHUB</a>
+
+        <p class="modal-note">If Android asks, allow installs from your browser or Files app, then tap Install.</p>
+    </div>
+</div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
@@ -903,7 +952,6 @@ async function getReleaseFileSize(tag, fileName, elementId) {
 }
 
 getReleaseFileSize("Don-Dada_2D_Windows", "Don.Dada.2D.exe", "windowsSize");
-getReleaseFileSize("Don-Dada_2D_Android", "Don.Dada.2D.apk", "androidSize");
 
 
 // ==========================================
@@ -1390,6 +1438,40 @@ lightbox.addEventListener("touchend", event => {
 }, { passive: true });
 
 buildGallery();
+
+
+// ==========================================
+// PAPITO HUB MODAL (ANDROID)
+// ==========================================
+
+const hubModal = document.getElementById("hubModal");
+const androidOpen = document.getElementById("androidOpen");
+const hubClose = document.getElementById("hubClose");
+let hubLastFocused = null;
+
+function openHubModal() {
+    hubLastFocused = document.activeElement;
+    hubModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    hubClose.focus();
+}
+
+function closeHubModal() {
+    hubModal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (hubLastFocused) hubLastFocused.focus();
+}
+
+androidOpen.addEventListener("click", openHubModal);
+hubClose.addEventListener("click", closeHubModal);
+
+hubModal.addEventListener("click", event => {
+    if (event.target === hubModal) closeHubModal();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && hubModal.classList.contains("open")) closeHubModal();
+});
 
 
 // ==========================================
