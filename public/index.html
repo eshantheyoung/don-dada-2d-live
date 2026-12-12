@@ -466,6 +466,12 @@ footer strong { color: var(--text); }
     margin-bottom: 12px; background: var(--hub-blue); color: #05090d;
 }
 .modal-box .download-button:hover { background: var(--hub-blue-light); box-shadow: 0 6px 22px rgba(104,180,236,0.4); }
+.hub-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.hub-shots img {
+    display: block; width: 100%; height: 260px; object-fit: contain;
+    border: 1px solid rgba(104,180,236,0.35); border-radius: 12px;
+    background: #05090d;
+}
 .btn-icon { width: 26px; height: 26px; flex-shrink: 0; border-radius: 6px; object-fit: cover; }
 .modal-box .modal-note { margin: 8px 0 0; font-size: 13px; text-align: center; }
 .modal-box :focus-visible { outline-color: var(--hub-blue); }
@@ -796,6 +802,11 @@ footer strong { color: var(--text); }
         <img class="hub-logo" src="Papito%20Hub%20BW.jpeg" alt="Papito Hub logo">
         <h3 id="hubTitle">Get Don Dada 2D on Android</h3>
         <p>Don Dada is downloadable through <strong>Papito Hub</strong>. Download Papito Hub with one of the links below, install it, then get the game from inside the app.</p>
+
+        <div class="hub-shots">
+            <img src="pphsc1.jpeg" alt="Papito Hub app screenshot 1" loading="lazy">
+            <img src="pphsc2.jpeg" alt="Papito Hub app screenshot 2" loading="lazy">
+        </div>
 
         <a class="download-button"
            href="https://drive.google.com/file/d/1rS34AlILFfwwBSvXhMkxrSL9nmvwlmQK/view?usp=drive_link"
